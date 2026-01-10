@@ -1,13 +1,15 @@
 import { Layout } from '@/components/Layout';
 import { HeroSection, ServicesSection } from '@/components/sections/HomeHeroServices';
-import { CTASection } from '@/components/sections/HomeSections';
+import { WhyChooseUsSection, OurProcessSection, FinalCTASection } from '@/components/sections/HomeAdditionalSections';
 
 const Index = () => {
   return (
     <Layout>
       <HeroSection />
       <ServicesSection />
-      <CTASection />
+      <WhyChooseUsSection />
+      <OurProcessSection />
+      <FinalCTASection />
     </Layout>
   );
 };
