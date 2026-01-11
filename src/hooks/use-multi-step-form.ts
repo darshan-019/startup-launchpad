@@ -18,7 +18,7 @@ export const formSteps: FormStep[] = [
   {
     id: 3,
     title: 'Requirements',
-    description: 'Features and design',
+    description: 'Features needed',
   },
   {
     id: 4,
@@ -28,7 +28,7 @@ export const formSteps: FormStep[] = [
   {
     id: 5,
     title: 'Details',
-    description: 'Tell us more',
+    description: 'Final information',
   },
 ];
 
@@ -39,36 +39,54 @@ const defaultFormData: Partial<ProjectApplicationData> = {
   company: '',
   projectType: '',
   projectScope: '',
-  hasExistingWebsite: false,
-  existingWebsiteUrl: '',
+  description: '',
   features: [],
-  designPreference: '',
-  referenceUrls: '',
   budget: '',
   timeline: '',
   startDate: '',
-  description: '',
-  goals: '',
-  challenges: '',
+  referenceUrl: '',
+  competitors: '',
   howDidYouHear: '',
+  additionalNotes: '',
 };
 
 interface UseMultiStepFormOptions {
   stepSchemas: ZodSchema[];
-  onSubmit: (data: ProjectApplicationData) => Promise<void>;
+  onSubmit: (data: ProjectApplicationData) => Promise<string>;
   persistToStorage?: boolean;
+}
+
+interface UseMultiStepFormReturn {
+  currentStep: number;
+  formData: Partial<ProjectApplicationData>;
+  errors: Record<string, string>;
+  isLoading: boolean;
+  isSubmitted: boolean;
+  applicationId: string | null;
+  steps: FormStep[];
+  totalSteps: number;
+  isFirstStep: boolean;
+  isLastStep: boolean;
+  updateField: <K extends keyof ProjectApplicationData>(field: K, value: ProjectApplicationData[K]) => void;
+  updateFields: (fields: Partial<ProjectApplicationData>) => void;
+  nextStep: () => Promise<void>;
+  prevStep: () => void;
+  goToStep: (step: number) => void;
+  resetForm: () => void;
+  validateCurrentStep: () => boolean;
 }
 
 export function useMultiStepForm({
   stepSchemas,
   onSubmit,
   persistToStorage = true,
-}: UseMultiStepFormOptions) {
+}: UseMultiStepFormOptions): UseMultiStepFormReturn {
   const [currentStep, setCurrentStep] = useState(0);
   const [formData, setFormData] = useState<Partial<ProjectApplicationData>>(defaultFormData);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [applicationId, setApplicationId] = useState<string | null>(null);
 
   // Load from localStorage on mount
   useEffect(() => {
@@ -164,7 +182,8 @@ export function useMultiStepForm({
       // Last step - submit
       setIsLoading(true);
       try {
-        await onSubmit(formData as ProjectApplicationData);
+        const id = await onSubmit(formData as ProjectApplicationData);
+        setApplicationId(id);
         setIsSubmitted(true);
         clearStorage();
       } catch (e) {
@@ -196,6 +215,7 @@ export function useMultiStepForm({
     setCurrentStep(0);
     setErrors({});
     setIsSubmitted(false);
+    setApplicationId(null);
     clearStorage();
   }, [clearStorage]);
 
@@ -206,6 +226,7 @@ export function useMultiStepForm({
     errors,
     isLoading,
     isSubmitted,
+    applicationId,
     steps: formSteps,
     totalSteps: formSteps.length,
     isFirstStep: currentStep === 0,
