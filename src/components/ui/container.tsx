@@ -2,13 +2,14 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {
-  size?: 'default' | 'small' | 'large';
+  size?: 'default' | 'small' | 'medium' | 'large';
 }
 
 const Container = React.forwardRef<HTMLDivElement, ContainerProps>(
   ({ className, size = 'default', children, ...props }, ref) => {
     const sizes = {
       small: 'max-w-4xl',
+      medium: 'max-w-5xl',
       default: 'max-w-6xl',
       large: 'max-w-7xl',
     };
