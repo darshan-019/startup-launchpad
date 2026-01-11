@@ -1,237 +1,213 @@
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Send, CheckCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { CheckCircle, ChevronRight, Home, Sparkles } from 'lucide-react';
 import { Layout } from '@/components/Layout';
 import { Container } from '@/components/ui/container';
 import { Section } from '@/components/ui/section';
 import { CustomButton } from '@/components/ui/custom-button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import { projectApplicationSchema, type ProjectApplicationValues } from '@/lib/validations';
+import { FormContainer } from '@/components/forms/FormContainer';
+import { ProgressIndicator } from '@/components/forms/ProgressIndicator';
+import { FormNavigation } from '@/components/forms/FormNavigation';
+import { useMultiStepForm } from '@/hooks/use-multi-step-form';
+import { stepSchemas } from '@/lib/validations';
+import type { ProjectApplicationData } from '@/types';
 
-const projectTypes = [
-  'Website Design & Development',
-  'Web Application',
-  'E-commerce Platform',
-  'Mobile App',
-  'MVP Development',
-  'Other',
-];
+// Step content placeholder components (to be implemented)
+function StepContent({ step, formData, errors, updateField }: {
+  step: number;
+  formData: Partial<ProjectApplicationData>;
+  errors: Record<string, string>;
+  updateField: <K extends keyof ProjectApplicationData>(field: K, value: ProjectApplicationData[K]) => void;
+}) {
+  const stepTitles = [
+    'Tell us about yourself',
+    'What type of project is this?',
+    'What features do you need?',
+    'Budget and timeline',
+    'Additional details',
+  ];
 
-const budgetRanges = [
-  '$5,000 - $10,000',
-  '$10,000 - $25,000',
-  '$25,000 - $50,000',
-  '$50,000+',
-];
+  const stepDescriptions = [
+    'We\'ll use this information to contact you about your project.',
+    'Help us understand the scope of your project.',
+    'Select the features and design preferences for your project.',
+    'Let us know your investment range and timeline expectations.',
+    'Share any additional information that will help us understand your vision.',
+  ];
 
-const timelines = [
-  'ASAP',
-  '1-2 months',
-  '3-4 months',
-  '6+ months',
-  'Flexible',
-];
+  return (
+    <div className="min-h-[300px] py-6">
+      <div className="mb-8">
+        <h2 className="text-2xl font-bold text-foreground mb-2">
+          {stepTitles[step]}
+        </h2>
+        <p className="text-muted-foreground">
+          {stepDescriptions[step]}
+        </p>
+      </div>
+
+      {/* Placeholder for step forms - will be implemented next */}
+      <div className="space-y-6">
+        <div className="bg-muted/50 rounded-xl p-8 border-2 border-dashed border-muted-foreground/20 text-center">
+          <Sparkles className="w-12 h-12 text-muted-foreground/40 mx-auto mb-4" />
+          <p className="text-muted-foreground font-medium">
+            Step {step + 1} form fields will be implemented here
+          </p>
+          <p className="text-sm text-muted-foreground/60 mt-2">
+            Form validation and state management are ready
+          </p>
+        </div>
+      </div>
+
+      {/* Form-level error display */}
+      {errors.form && (
+        <div className="mt-6 p-4 bg-destructive/10 border border-destructive/20 rounded-lg">
+          <p className="text-destructive text-sm font-medium">{errors.form}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Success state component
+function SuccessState({ onReset }: { onReset: () => void }) {
+  return (
+    <Layout>
+      <Section spacing="xl" className="pt-32 md:pt-40 min-h-screen flex items-center">
+        <Container size="small">
+          <div className="text-center animate-fade-in-scale">
+            <div className="w-24 h-24 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-8 animate-pulse-subtle">
+              <CheckCircle className="w-12 h-12 text-accent" />
+            </div>
+            <h1 className="text-3xl md:text-4xl font-bold mb-4">
+              Application <span className="text-gradient">Submitted!</span>
+            </h1>
+            <p className="text-lg text-muted-foreground max-w-md mx-auto mb-8">
+              Thank you for your interest! We'll review your project details and get back to you within 24 hours.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link to="/">
+                <CustomButton variant="outline">
+                  Return Home
+                </CustomButton>
+              </Link>
+              <CustomButton variant="secondary" onClick={onReset}>
+                Submit Another Project
+              </CustomButton>
+            </div>
+          </div>
+        </Container>
+      </Section>
+    </Layout>
+  );
+}
+
+// Breadcrumb component
+function Breadcrumb() {
+  return (
+    <nav aria-label="Breadcrumb" className="mb-6">
+      <ol className="flex items-center gap-2 text-sm">
+        <li>
+          <Link
+            to="/"
+            className="text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
+          >
+            <Home className="w-4 h-4" />
+            Home
+          </Link>
+        </li>
+        <li>
+          <ChevronRight className="w-4 h-4 text-muted-foreground" />
+        </li>
+        <li>
+          <span className="text-foreground font-medium">Apply</span>
+        </li>
+      </ol>
+    </nav>
+  );
+}
 
 const Apply = () => {
-  const [isLoading, setIsLoading] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    formState: { errors },
-  } = useForm<ProjectApplicationValues>({
-    resolver: zodResolver(projectApplicationSchema),
-  });
-
-  const onSubmit = async (data: ProjectApplicationValues) => {
-    setIsLoading(true);
+  const handleSubmit = async (data: ProjectApplicationData) => {
     // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setIsLoading(false);
-    setIsSubmitted(true);
-    console.log('Project application:', data);
+    console.log('Submitting application:', data);
+    await new Promise((resolve) => setTimeout(resolve, 2000));
   };
 
+  const {
+    currentStep,
+    formData,
+    errors,
+    isLoading,
+    isSubmitted,
+    steps,
+    totalSteps,
+    updateField,
+    nextStep,
+    prevStep,
+    goToStep,
+    resetForm,
+  } = useMultiStepForm({
+    stepSchemas,
+    onSubmit: handleSubmit,
+    persistToStorage: true,
+  });
+
+  // Show success state after submission
   if (isSubmitted) {
-    return (
-      <Layout>
-        <Section spacing="xl" className="pt-32 md:pt-40">
-          <Container size="small">
-            <div className="text-center animate-fade-in">
-              <div className="w-20 h-20 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-6">
-                <CheckCircle className="w-10 h-10 text-accent" />
-              </div>
-              <h1 className="text-3xl md:text-4xl font-bold mb-4">
-                Application Received!
-              </h1>
-              <p className="text-muted-foreground max-w-md mx-auto">
-                Thank you for your interest. We'll review your project details and get back to you within 24-48 hours with next steps.
-              </p>
-            </div>
-          </Container>
-        </Section>
-      </Layout>
-    );
+    return <SuccessState onReset={resetForm} />;
   }
 
   return (
     <Layout>
-      {/* Hero */}
-      <Section spacing="lg" className="pt-32 md:pt-40 bg-gradient-hero">
-        <Container size="small">
+      {/* Hero Section */}
+      <Section spacing="lg" className="pt-28 md:pt-36 pb-12 bg-gradient-hero">
+        <Container size="medium">
+          <Breadcrumb />
           <div className="text-center animate-fade-in">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
               Start Your <span className="text-gradient">Project</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-              Tell us about your project and we'll get back to you with a custom proposal.
+              Tell us about your project and we'll get back to you within 24 hours with a custom proposal.
             </p>
           </div>
         </Container>
       </Section>
 
-      {/* Form */}
-      <Section spacing="lg">
-        <Container size="small">
-          <form
-            onSubmit={handleSubmit(onSubmit)}
-            className="bg-card rounded-2xl p-6 md:p-8 shadow-medium animate-fade-in"
-          >
-            <div className="grid sm:grid-cols-2 gap-6 mb-6">
-              <div>
-                <Label htmlFor="name">Your Name *</Label>
-                <Input
-                  id="name"
-                  {...register('name')}
-                  placeholder="John Doe"
-                  className="mt-2"
-                />
-                {errors.name && (
-                  <p className="text-destructive text-sm mt-1">{errors.name.message}</p>
-                )}
-              </div>
-              <div>
-                <Label htmlFor="email">Email *</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  {...register('email')}
-                  placeholder="john@company.com"
-                  className="mt-2"
-                />
-                {errors.email && (
-                  <p className="text-destructive text-sm mt-1">{errors.email.message}</p>
-                )}
-              </div>
-            </div>
+      {/* Form Section */}
+      <Section spacing="lg" className="pb-20">
+        <Container size="medium">
+          <FormContainer>
+            {/* Progress Indicator */}
+            <ProgressIndicator
+              steps={steps}
+              currentStep={currentStep}
+              onStepClick={goToStep}
+              className="mb-8"
+            />
 
-            <div className="mb-6">
-              <Label htmlFor="company">Company Name *</Label>
-              <Input
-                id="company"
-                {...register('company')}
-                placeholder="Your company name"
-                className="mt-2"
-              />
-              {errors.company && (
-                <p className="text-destructive text-sm mt-1">{errors.company.message}</p>
-              )}
-            </div>
+            {/* Step Content */}
+            <StepContent
+              step={currentStep}
+              formData={formData}
+              errors={errors}
+              updateField={updateField}
+            />
 
-            <div className="grid sm:grid-cols-3 gap-6 mb-6">
-              <div>
-                <Label>Project Type *</Label>
-                <Select onValueChange={(value) => setValue('projectType', value)}>
-                  <SelectTrigger className="mt-2">
-                    <SelectValue placeholder="Select type" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {projectTypes.map((type) => (
-                      <SelectItem key={type} value={type}>
-                        {type}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                {errors.projectType && (
-                  <p className="text-destructive text-sm mt-1">{errors.projectType.message}</p>
-                )}
-              </div>
-              <div>
-                <Label>Budget Range *</Label>
-                <Select onValueChange={(value) => setValue('budget', value)}>
-                  <SelectTrigger className="mt-2">
-                    <SelectValue placeholder="Select budget" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {budgetRanges.map((range) => (
-                      <SelectItem key={range} value={range}>
-                        {range}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                {errors.budget && (
-                  <p className="text-destructive text-sm mt-1">{errors.budget.message}</p>
-                )}
-              </div>
-              <div>
-                <Label>Timeline *</Label>
-                <Select onValueChange={(value) => setValue('timeline', value)}>
-                  <SelectTrigger className="mt-2">
-                    <SelectValue placeholder="Select timeline" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {timelines.map((timeline) => (
-                      <SelectItem key={timeline} value={timeline}>
-                        {timeline}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                {errors.timeline && (
-                  <p className="text-destructive text-sm mt-1">{errors.timeline.message}</p>
-                )}
-              </div>
-            </div>
-
-            <div className="mb-8">
-              <Label htmlFor="description">Project Description *</Label>
-              <Textarea
-                id="description"
-                {...register('description')}
-                placeholder="Tell us about your project goals, target audience, key features, and any specific requirements..."
-                rows={6}
-                className="mt-2"
-              />
-              {errors.description && (
-                <p className="text-destructive text-sm mt-1">{errors.description.message}</p>
-              )}
-            </div>
-
-            <CustomButton
-              type="submit"
-              variant="primary"
-              size="lg"
+            {/* Navigation */}
+            <FormNavigation
+              currentStep={currentStep}
+              totalSteps={totalSteps}
+              onBack={prevStep}
+              onNext={nextStep}
               isLoading={isLoading}
-              rightIcon={<Send className="w-4 h-4" />}
-              className="w-full"
-            >
-              Submit Application
-            </CustomButton>
-          </form>
+            />
+          </FormContainer>
+
+          {/* Privacy note */}
+          <p className="text-center text-sm text-muted-foreground mt-6">
+            Your information is secure and will never be shared with third parties.
+          </p>
         </Container>
       </Section>
     </Layout>
