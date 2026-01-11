@@ -11,25 +11,22 @@ export interface ProjectApplicationData {
   name: string;
   email: string;
   phone?: string;
-  company: string;
+  company?: string;
   // Step 2: Project Type
   projectType: string;
   projectScope: string;
-  hasExistingWebsite?: boolean;
-  existingWebsiteUrl?: string;
+  description: string;
   // Step 3: Requirements
   features: string[];
-  designPreference: string;
-  referenceUrls?: string;
   // Step 4: Budget & Timeline
   budget: string;
   timeline: string;
-  startDate: string;
+  startDate?: string;
   // Step 5: Additional
-  description: string;
-  goals?: string;
-  challenges?: string;
+  referenceUrl?: string;
+  competitors?: string;
   howDidYouHear?: string;
+  additionalNotes?: string;
 }
 
 export interface NewsletterFormData {

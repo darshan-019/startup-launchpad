@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { CheckCircle, ChevronRight, Home, Sparkles } from 'lucide-react';
+import { CheckCircle, ChevronRight, Home, Mail, ArrowRight, ClipboardCheck, Phone, FileText } from 'lucide-react';
 import { Layout } from '@/components/Layout';
 import { Container } from '@/components/ui/container';
 import { Section } from '@/components/ui/section';
@@ -9,88 +9,126 @@ import { ProgressIndicator } from '@/components/forms/ProgressIndicator';
 import { FormNavigation } from '@/components/forms/FormNavigation';
 import { useMultiStepForm } from '@/hooks/use-multi-step-form';
 import { stepSchemas } from '@/lib/validations';
+import {
+  Step1BasicInfo,
+  Step2ProjectType,
+  Step3Requirements,
+  Step4Budget,
+  Step5Details,
+} from '@/components/forms/steps';
 import type { ProjectApplicationData } from '@/types';
 
-// Step content placeholder components (to be implemented)
-function StepContent({ step, formData, errors, updateField }: {
+// Generate application ID
+function generateApplicationId(): string {
+  const now = new Date();
+  const dateStr = now.toISOString().split('T')[0].replace(/-/g, '');
+  const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+  return `APP-${dateStr}-${random}`;
+}
+
+// Step content renderer
+function StepContent({ 
+  step, 
+  formData, 
+  errors, 
+  updateField 
+}: {
   step: number;
   formData: Partial<ProjectApplicationData>;
   errors: Record<string, string>;
   updateField: <K extends keyof ProjectApplicationData>(field: K, value: ProjectApplicationData[K]) => void;
 }) {
-  const stepTitles = [
-    'Tell us about yourself',
-    'What type of project is this?',
-    'What features do you need?',
-    'Budget and timeline',
-    'Additional details',
-  ];
-
-  const stepDescriptions = [
-    'We\'ll use this information to contact you about your project.',
-    'Help us understand the scope of your project.',
-    'Select the features and design preferences for your project.',
-    'Let us know your investment range and timeline expectations.',
-    'Share any additional information that will help us understand your vision.',
-  ];
-
-  return (
-    <div className="min-h-[300px] py-6">
-      <div className="mb-8">
-        <h2 className="text-2xl font-bold text-foreground mb-2">
-          {stepTitles[step]}
-        </h2>
-        <p className="text-muted-foreground">
-          {stepDescriptions[step]}
-        </p>
-      </div>
-
-      {/* Placeholder for step forms - will be implemented next */}
-      <div className="space-y-6">
-        <div className="bg-muted/50 rounded-xl p-8 border-2 border-dashed border-muted-foreground/20 text-center">
-          <Sparkles className="w-12 h-12 text-muted-foreground/40 mx-auto mb-4" />
-          <p className="text-muted-foreground font-medium">
-            Step {step + 1} form fields will be implemented here
-          </p>
-          <p className="text-sm text-muted-foreground/60 mt-2">
-            Form validation and state management are ready
-          </p>
-        </div>
-      </div>
-
-      {/* Form-level error display */}
-      {errors.form && (
-        <div className="mt-6 p-4 bg-destructive/10 border border-destructive/20 rounded-lg">
-          <p className="text-destructive text-sm font-medium">{errors.form}</p>
-        </div>
-      )}
-    </div>
-  );
+  switch (step) {
+    case 0:
+      return <Step1BasicInfo formData={formData} errors={errors} updateField={updateField} />;
+    case 1:
+      return <Step2ProjectType formData={formData} errors={errors} updateField={updateField} />;
+    case 2:
+      return <Step3Requirements formData={formData} errors={errors} updateField={updateField} />;
+    case 3:
+      return <Step4Budget formData={formData} errors={errors} updateField={updateField} />;
+    case 4:
+      return <Step5Details formData={formData} errors={errors} updateField={updateField} />;
+    default:
+      return null;
+  }
 }
 
 // Success state component
-function SuccessState({ onReset }: { onReset: () => void }) {
+function SuccessState({ 
+  applicationId, 
+  email,
+  onReset 
+}: { 
+  applicationId: string;
+  email: string;
+  onReset: () => void;
+}) {
+  const nextSteps = [
+    { icon: ClipboardCheck, text: "We'll review your requirements" },
+    { icon: Phone, text: 'Schedule a discovery call' },
+    { icon: FileText, text: 'Provide a detailed proposal' },
+  ];
+
   return (
     <Layout>
-      <Section spacing="xl" className="pt-32 md:pt-40 min-h-screen flex items-center">
+      <Section spacing="xl" className="pt-32 md:pt-40 min-h-screen">
         <Container size="small">
           <div className="text-center animate-fade-in-scale">
-            <div className="w-24 h-24 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-8 animate-pulse-subtle">
-              <CheckCircle className="w-12 h-12 text-accent" />
+            {/* Success icon */}
+            <div className="relative w-24 h-24 mx-auto mb-8">
+              <div className="absolute inset-0 rounded-full bg-accent/20 animate-ping" />
+              <div className="relative w-24 h-24 rounded-full bg-accent/20 flex items-center justify-center">
+                <CheckCircle className="w-12 h-12 text-accent" />
+              </div>
             </div>
+
+            {/* Heading */}
             <h1 className="text-3xl md:text-4xl font-bold mb-4">
-              Application <span className="text-gradient">Submitted!</span>
+              Thank You! <span className="text-gradient">Application Received</span>
             </h1>
-            <p className="text-lg text-muted-foreground max-w-md mx-auto mb-8">
-              Thank you for your interest! We'll review your project details and get back to you within 24 hours.
+
+            {/* Application ID */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-muted rounded-full mb-6">
+              <span className="text-sm text-muted-foreground">Application ID:</span>
+              <span className="font-mono font-semibold text-foreground">{applicationId}</span>
+            </div>
+
+            {/* Message */}
+            <p className="text-lg text-muted-foreground max-w-lg mx-auto mb-8">
+              We've received your project application and will review it shortly. 
+              You'll hear from us within 24 hours.
             </p>
+
+            {/* Next steps */}
+            <div className="bg-card border border-border rounded-2xl p-6 max-w-md mx-auto mb-8">
+              <h3 className="font-semibold text-foreground mb-4">What happens next?</h3>
+              <div className="space-y-4">
+                {nextSteps.map((step, index) => (
+                  <div key={index} className="flex items-center gap-3">
+                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                      <step.icon className="w-4 h-4 text-primary" />
+                    </div>
+                    <span className="text-sm text-muted-foreground">{step.text}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Email confirmation */}
+            <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mb-8">
+              <Mail className="w-4 h-4" />
+              <span>Confirmation sent to: <span className="font-medium text-foreground">{email}</span></span>
+            </div>
+
+            {/* Actions */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link to="/">
-                <CustomButton variant="outline">
+                <CustomButton variant="primary" rightIcon={<ArrowRight className="w-4 h-4" />}>
                   Return Home
                 </CustomButton>
               </Link>
-              <CustomButton variant="secondary" onClick={onReset}>
+              <CustomButton variant="outline" onClick={onReset}>
                 Submit Another Project
               </CustomButton>
             </div>
@@ -127,10 +165,26 @@ function Breadcrumb() {
 }
 
 const Apply = () => {
-  const handleSubmit = async (data: ProjectApplicationData) => {
-    // Simulate API call
-    console.log('Submitting application:', data);
+  const handleSubmit = async (data: ProjectApplicationData): Promise<string> => {
+    // Generate application ID
+    const appId = generateApplicationId();
+    
+    // Store in localStorage (simulating database storage)
+    const storageKey = `application:${appId}`;
+    const applicationData = {
+      id: appId,
+      ...data,
+      submittedAt: new Date().toISOString(),
+    };
+    
+    localStorage.setItem(storageKey, JSON.stringify(applicationData));
+    
+    // Simulate API call delay
     await new Promise((resolve) => setTimeout(resolve, 2000));
+    
+    console.log('Application submitted:', applicationData);
+    
+    return appId;
   };
 
   const {
@@ -139,6 +193,7 @@ const Apply = () => {
     errors,
     isLoading,
     isSubmitted,
+    applicationId,
     steps,
     totalSteps,
     updateField,
@@ -153,8 +208,14 @@ const Apply = () => {
   });
 
   // Show success state after submission
-  if (isSubmitted) {
-    return <SuccessState onReset={resetForm} />;
+  if (isSubmitted && applicationId) {
+    return (
+      <SuccessState 
+        applicationId={applicationId} 
+        email={formData.email || ''} 
+        onReset={resetForm} 
+      />
+    );
   }
 
   return (
@@ -187,12 +248,14 @@ const Apply = () => {
             />
 
             {/* Step Content */}
-            <StepContent
-              step={currentStep}
-              formData={formData}
-              errors={errors}
-              updateField={updateField}
-            />
+            <div className="min-h-[400px] py-6">
+              <StepContent
+                step={currentStep}
+                formData={formData}
+                errors={errors}
+                updateField={updateField}
+              />
+            </div>
 
             {/* Navigation */}
             <FormNavigation

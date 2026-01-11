@@ -7,37 +7,34 @@ export const step1Schema = z.object({
   phone: z.string().trim().optional().refine((val) => !val || /^[\d\s\-+()]+$/.test(val), {
     message: 'Please enter a valid phone number',
   }),
-  company: z.string().trim().min(2, 'Company name must be at least 2 characters').max(100, 'Company name must be less than 100 characters'),
+  company: z.string().trim().optional(),
 });
 
 // Step 2: Project Type & Scope
 export const step2Schema = z.object({
   projectType: z.string().min(1, 'Please select a project type'),
   projectScope: z.string().min(1, 'Please select a project scope'),
-  hasExistingWebsite: z.boolean().optional(),
-  existingWebsiteUrl: z.string().trim().url('Please enter a valid URL').optional().or(z.literal('')),
+  description: z.string().trim().min(50, 'Please provide at least 50 characters').max(1000, 'Description must be less than 1000 characters'),
 });
 
 // Step 3: Requirements & Features
 export const step3Schema = z.object({
   features: z.array(z.string()).min(1, 'Please select at least one feature'),
-  designPreference: z.string().min(1, 'Please select a design preference'),
-  referenceUrls: z.string().trim().max(500, 'Reference URLs must be less than 500 characters').optional(),
 });
 
 // Step 4: Budget & Timeline
 export const step4Schema = z.object({
   budget: z.string().min(1, 'Please select a budget range'),
   timeline: z.string().min(1, 'Please select a timeline'),
-  startDate: z.string().min(1, 'Please select a start date preference'),
+  startDate: z.string().optional(),
 });
 
 // Step 5: Additional Details
 export const step5Schema = z.object({
-  description: z.string().trim().min(20, 'Please provide more details (at least 20 characters)').max(2000, 'Description must be less than 2000 characters'),
-  goals: z.string().trim().max(1000, 'Goals must be less than 1000 characters').optional(),
-  challenges: z.string().trim().max(1000, 'Challenges must be less than 1000 characters').optional(),
+  referenceUrl: z.string().trim().url('Please enter a valid URL').optional().or(z.literal('')),
+  competitors: z.string().trim().max(1000, 'Must be less than 1000 characters').optional(),
   howDidYouHear: z.string().optional(),
+  additionalNotes: z.string().trim().max(2000, 'Must be less than 2000 characters').optional(),
 });
 
 // Complete form schema
@@ -50,21 +47,18 @@ export const projectApplicationSchema = z.object({
   // Step 2
   projectType: step2Schema.shape.projectType,
   projectScope: step2Schema.shape.projectScope,
-  hasExistingWebsite: step2Schema.shape.hasExistingWebsite,
-  existingWebsiteUrl: step2Schema.shape.existingWebsiteUrl,
+  description: step2Schema.shape.description,
   // Step 3
   features: step3Schema.shape.features,
-  designPreference: step3Schema.shape.designPreference,
-  referenceUrls: step3Schema.shape.referenceUrls,
   // Step 4
   budget: step4Schema.shape.budget,
   timeline: step4Schema.shape.timeline,
   startDate: step4Schema.shape.startDate,
   // Step 5
-  description: step5Schema.shape.description,
-  goals: step5Schema.shape.goals,
-  challenges: step5Schema.shape.challenges,
+  referenceUrl: step5Schema.shape.referenceUrl,
+  competitors: step5Schema.shape.competitors,
   howDidYouHear: step5Schema.shape.howDidYouHear,
+  additionalNotes: step5Schema.shape.additionalNotes,
 });
 
 export const contactFormSchema = z.object({
