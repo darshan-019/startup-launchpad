@@ -16,7 +16,7 @@ import { CustomButton } from '@/components/ui/custom-button';
 import { useScrollReveal } from '@/hooks/use-scroll-reveal';
 
 // Counter animation hook
-function useCountUp(end: number, duration: number = 2000, startOnView: boolean = true) {
+export function useCountUp(end: number, duration: number = 2000, startOnView: boolean = true) {
   const [count, setCount] = useState(0);
   const [hasStarted, setHasStarted] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
