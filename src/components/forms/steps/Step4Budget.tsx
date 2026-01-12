@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { format } from 'date-fns';
-import { CalendarIcon, DollarSign, Clock, Calendar } from 'lucide-react';
+import { CalendarIcon, IndianRupee, Clock, Calendar } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Calendar as CalendarComponent } from '@/components/ui/calendar';
@@ -19,11 +19,11 @@ interface Step4Props {
 }
 
 const budgetOptions = [
-  { value: 'under-2k', label: 'Under $2,000', description: 'Small project' },
-  { value: '2k-5k', label: '$2,000 - $5,000', description: 'Standard website' },
-  { value: '5k-10k', label: '$5,000 - $10,000', description: 'Advanced website/app' },
-  { value: '10k-25k', label: '$10,000 - $25,000', description: 'Complex application' },
-  { value: '25k-plus', label: '$25,000+', description: 'Enterprise solution' },
+  { value: 'under-50k', label: 'Under ₹50,000', description: 'Small project' },
+  { value: '50k-1.5l', label: '₹50,000 - ₹1,50,000', description: 'Standard website' },
+  { value: '1.5l-3l', label: '₹1,50,000 - ₹3,00,000', description: 'Advanced website/app' },
+  { value: '3l-8l', label: '₹3,00,000 - ₹8,00,000', description: 'Complex application' },
+  { value: '8l-plus', label: '₹8,00,000+', description: 'Enterprise solution' },
   { value: 'help-needed', label: 'Need help determining', description: 'Let us advise you' },
 ];
 
@@ -54,7 +54,7 @@ export function Step4Budget({ formData, errors, updateField }: Step4Props) {
       {/* Budget Selection */}
       <div className="space-y-3">
         <Label className="text-base flex items-center gap-2">
-          <DollarSign className="w-4 h-4 text-muted-foreground" />
+          <IndianRupee className="w-4 h-4 text-muted-foreground" />
           Project Budget <span className="text-destructive">*</span>
         </Label>
         <div className="grid sm:grid-cols-2 gap-3">
