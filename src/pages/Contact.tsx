@@ -20,6 +20,7 @@ import { CustomButton } from '@/components/ui/custom-button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+import { SEO, createFAQSchema } from '@/components/SEO';
 import {
   Select,
   SelectContent,
@@ -135,6 +136,10 @@ const ContactCard = ({
 );
 
 const Contact = () => {
+  const faqSchema = createFAQSchema(
+    faqItems.map(item => ({ question: item.question, answer: item.answer }))
+  );
+
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [messageLength, setMessageLength] = useState(0);
@@ -187,6 +192,11 @@ const Contact = () => {
 
   return (
     <Layout>
+      <SEO
+        title="Contact Us"
+        description="Get in touch with DevStudio. Send us a message and we'll respond within 24 hours. Email, phone, or WhatsApp available."
+        structuredData={faqSchema}
+      />
       {/* Hero */}
       <Section spacing="xl" className="pt-32 md:pt-40 bg-gradient-hero">
         <Container size="small">
