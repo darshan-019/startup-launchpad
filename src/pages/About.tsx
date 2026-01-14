@@ -2,6 +2,7 @@ import { Layout } from '@/components/Layout';
 import { Container } from '@/components/ui/container';
 import { Section } from '@/components/ui/section';
 import { CustomButton } from '@/components/ui/custom-button';
+import { SEO, createBreadcrumbSchema } from '@/components/SEO';
 import { 
   Award, 
   Eye, 
@@ -160,8 +161,18 @@ const StatItem = ({ value, suffix, label }: { value: number; suffix: string; lab
 };
 
 const About = () => {
+  const breadcrumbSchema = createBreadcrumbSchema([
+    { name: 'Home', url: 'https://devstudio.com/' },
+    { name: 'About', url: 'https://devstudio.com/about' },
+  ]);
+
   return (
     <Layout>
+      <SEO
+        title="About Us"
+        description="Learn about DevStudio - a small team of passionate developers dedicated to creating exceptional web experiences for growing businesses."
+        structuredData={breadcrumbSchema}
+      />
       {/* Hero */}
       <Section spacing="xl" className="pt-32 md:pt-40 bg-gradient-hero relative overflow-hidden">
         {/* Subtle pattern overlay */}

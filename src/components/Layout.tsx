@@ -1,5 +1,6 @@
 import { Navbar } from '@/components/sections/Navbar';
 import { Footer } from '@/components/sections/Footer';
+import { SkipLink } from '@/components/SkipLink';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -8,8 +9,11 @@ interface LayoutProps {
 export function Layout({ children }: LayoutProps) {
   return (
     <div className="min-h-screen flex flex-col">
+      <SkipLink />
       <Navbar />
-      <main className="flex-1">{children}</main>
+      <main id="main-content" className="flex-1" tabIndex={-1}>
+        {children}
+      </main>
       <Footer />
     </div>
   );

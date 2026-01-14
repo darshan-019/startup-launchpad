@@ -4,6 +4,7 @@ import { Layout } from '@/components/Layout';
 import { Container } from '@/components/ui/container';
 import { Section } from '@/components/ui/section';
 import { CustomButton } from '@/components/ui/custom-button';
+import { SEO } from '@/components/SEO';
 import { FormContainer } from '@/components/forms/FormContainer';
 import { ProgressIndicator } from '@/components/forms/ProgressIndicator';
 import { FormNavigation } from '@/components/forms/FormNavigation';
@@ -220,6 +221,10 @@ const Apply = () => {
 
   return (
     <Layout>
+      <SEO
+        title="Start Your Project"
+        description="Apply for a custom web development project. Tell us about your requirements and get a personalized proposal within 24 hours."
+      />
       {/* Hero Section */}
       <Section spacing="lg" className="pt-28 md:pt-36 pb-12 bg-gradient-hero">
         <Container size="medium">
