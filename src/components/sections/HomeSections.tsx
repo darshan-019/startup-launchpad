@@ -139,29 +139,24 @@ export function CTASection() {
       <Container size="small">
         <div className="text-center text-primary-foreground">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Ready to Build Something Amazing?
+            Ready to Start Your Project?
           </h2>
           <p className="text-primary-foreground/80 mb-8 max-w-xl mx-auto">
-            Let's discuss your project and see how we can help bring your vision to life.
+            Let's discuss your requirements and turn your vision into reality
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link to="/apply">
               <CustomButton
                 variant="secondary"
                 size="lg"
-                className="bg-background text-foreground hover:bg-background/90"
+                className="bg-foreground text-background hover:bg-foreground/90"
+                rightIcon={<ArrowRight className="w-5 h-5" />}
               >
-                Start Your Project
+                Apply Now
               </CustomButton>
             </Link>
-            <Link to="/contact">
-              <CustomButton
-                variant="outline"
-                size="lg"
-                className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"
-              >
-                Contact Us
-              </CustomButton>
+            <Link to="/contact" className="text-primary-foreground/90 hover:text-primary-foreground underline underline-offset-4 transition-colors">
+              Or schedule a free consultation
             </Link>
           </div>
         </div>
