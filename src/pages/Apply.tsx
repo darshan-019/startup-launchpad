@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle, ChevronRight, Home, Mail, ArrowRight, ClipboardCheck, Phone, FileText } from 'lucide-react';
 import { Layout } from '@/components/Layout';
@@ -65,6 +66,10 @@ function SuccessState({
   email: string;
   onReset: () => void;
 }) {
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, []);
+
   const nextSteps = [
     { icon: ClipboardCheck, text: "We'll review your requirements" },
     { icon: Phone, text: 'Schedule a discovery call' },
@@ -208,6 +213,15 @@ const Apply = () => {
     persistToStorage: true,
   });
 
+  const formTopRef = useRef<HTMLDivElement>(null);
+
+  // When the user clicks "Continue" between steps, the route doesn't change,
+  // so we scroll the form back to the top manually.
+  useEffect(() => {
+    if (isSubmitted) return;
+    formTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [currentStep, isSubmitted]);
+
   // Show success state after submission
   if (isSubmitted && applicationId) {
     return (
@@ -243,6 +257,7 @@ const Apply = () => {
       {/* Form Section */}
       <Section spacing="lg" className="pb-20">
         <Container size="medium">
+          <div ref={formTopRef} className="scroll-mt-28" />
           <FormContainer>
             {/* Progress Indicator */}
             <ProgressIndicator
