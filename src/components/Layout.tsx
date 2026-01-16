@@ -11,7 +11,7 @@ export function Layout({ children }: LayoutProps) {
     <div className="min-h-screen flex flex-col">
       <SkipLink />
       <Navbar />
-      <main id="main-content" className="flex-1" tabIndex={-1}>
+      <main id="main-content" className="flex-1 animate-page-enter" tabIndex={-1}>
         {children}
       </main>
       <Footer />
