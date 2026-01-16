@@ -56,7 +56,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-foreground text-background">
+    <footer className="bg-card border-t border-border">
       <Container>
         <div className="py-16 md:py-20">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
@@ -66,9 +66,9 @@ export function Footer() {
                 <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-gradient-primary">
                   <Zap className="w-5 h-5 text-primary-foreground" />
                 </div>
-                <span className="text-xl font-bold">DevStudio</span>
+                <span className="text-xl font-bold text-foreground">DevStudio</span>
               </Link>
-              <p className="text-background/70 text-sm leading-relaxed mb-6">
+              <p className="text-muted-foreground text-sm leading-relaxed mb-6">
                 Building exceptional digital experiences for startups and growing businesses. Quality code, modern design, ongoing support.
               </p>
               <div className="flex items-center gap-3">
@@ -76,7 +76,7 @@ export function Footer() {
                   <a
                     key={social.name}
                     href={social.href}
-                    className="flex items-center justify-center w-10 h-10 rounded-full bg-background/10 hover:bg-primary hover:text-primary-foreground transition-all duration-250"
+                    className="flex items-center justify-center w-10 h-10 rounded-full border border-border text-muted-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-250"
                     aria-label={social.name}
                   >
                     <social.icon className="w-4 h-4" />
@@ -87,7 +87,7 @@ export function Footer() {
 
             {/* Quick Links */}
             <div>
-              <h4 className="text-sm font-semibold uppercase tracking-wider mb-4">
+              <h4 className="text-sm font-semibold uppercase tracking-wider mb-4 text-foreground">
                 Quick Links
               </h4>
               <ul className="space-y-3">
@@ -95,7 +95,7 @@ export function Footer() {
                   <li key={link.label}>
                     <Link
                       to={link.href}
-                      className="text-background/70 hover:text-primary text-sm transition-colors"
+                      className="text-muted-foreground hover:text-primary text-sm transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -106,7 +106,7 @@ export function Footer() {
 
             {/* Services */}
             <div>
-              <h4 className="text-sm font-semibold uppercase tracking-wider mb-4">
+              <h4 className="text-sm font-semibold uppercase tracking-wider mb-4 text-foreground">
                 Services
               </h4>
               <ul className="space-y-3">
@@ -114,7 +114,7 @@ export function Footer() {
                   <li key={link.label}>
                     <Link
                       to={link.href}
-                      className="text-background/70 hover:text-primary text-sm transition-colors"
+                      className="text-muted-foreground hover:text-primary text-sm transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -125,10 +125,10 @@ export function Footer() {
 
             {/* Newsletter */}
             <div>
-              <h4 className="text-sm font-semibold uppercase tracking-wider mb-4">
+              <h4 className="text-sm font-semibold uppercase tracking-wider mb-4 text-foreground">
                 Newsletter
               </h4>
-              <p className="text-background/70 text-sm mb-4">
+              <p className="text-muted-foreground text-sm mb-4">
                 Subscribe for updates, tips, and insights on web development.
               </p>
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
@@ -137,7 +137,7 @@ export function Footer() {
                     {...register('email')}
                     type="email"
                     placeholder="Enter your email"
-                    className="bg-background/10 border-background/20 text-background placeholder:text-background/50 focus:border-primary"
+                    className="bg-muted border-border text-foreground placeholder:text-muted-foreground focus:border-primary"
                   />
                   {errors.email && (
                     <p className="text-destructive text-xs mt-1">
@@ -161,8 +161,8 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-background/10 py-6">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-background/60">
+        <div className="border-t border-border py-6">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
             <p>© {new Date().getFullYear()} DevStudio. All rights reserved.</p>
             <div className="flex items-center gap-6">
               <Link to="#" className="hover:text-primary transition-colors">
