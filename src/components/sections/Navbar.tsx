@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Zap } from 'lucide-react';
 import { Container } from '@/components/ui/container';
 import { CustomButton } from '@/components/ui/custom-button';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
@@ -82,8 +83,9 @@ export function Navbar() {
             ))}
           </div>
 
-          {/* Right side: CTA */}
-          <div className="hidden md:flex items-center gap-4">
+          {/* Right side: Theme Toggle + CTA */}
+          <div className="hidden md:flex items-center gap-2">
+            <ThemeToggle />
             <Link to="/apply">
               <CustomButton variant="primary" size="sm">
                 Start Project
@@ -91,8 +93,9 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile: Menu Button */}
-          <div className="flex md:hidden items-center gap-2">
+          {/* Mobile: Theme Toggle + Menu Button */}
+          <div className="flex md:hidden items-center gap-1">
+            <ThemeToggle />
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 text-foreground hover:text-primary transition-colors"
