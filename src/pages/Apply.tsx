@@ -216,10 +216,22 @@ const Apply = () => {
   const formTopRef = useRef<HTMLDivElement>(null);
 
   // When the user clicks "Continue" between steps, the route doesn't change,
-  // so we scroll the form back to the top manually.
+  // so we scroll the form back to the top manually (with a navbar offset).
   useEffect(() => {
     if (isSubmitted) return;
-    formTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    // Wait for the step UI to render, then scroll.
+    requestAnimationFrame(() => {
+      const el = formTopRef.current;
+      if (!el) return;
+
+      const header = document.querySelector('header');
+      const headerHeight = header ? header.getBoundingClientRect().height : 0;
+      const extraOffset = 16; // small spacing below the fixed navbar
+
+      const top = el.getBoundingClientRect().top + window.scrollY - headerHeight - extraOffset;
+      window.scrollTo({ top: Math.max(0, top), left: 0, behavior: 'smooth' });
+    });
   }, [currentStep, isSubmitted]);
 
   // Show success state after submission
