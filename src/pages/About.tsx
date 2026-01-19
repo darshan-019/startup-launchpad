@@ -9,7 +9,7 @@ import {
   Handshake, 
   MessageSquare, 
   Code2, 
-  DollarSign, 
+   
   HeadphonesIcon,
   Linkedin,
   Github,
@@ -100,12 +100,6 @@ const whyChooseUs = [
     title: 'Modern Tech Stack',
     description: 'We use the latest frameworks and follow best practices to build fast, secure, and scalable solutions.',
     benefits: ['Future-proof architecture', 'Optimized performance', 'Easy to maintain and scale'],
-  },
-  {
-    icon: DollarSign,
-    title: 'Transparent Pricing',
-    description: 'Clear quotes with no hidden fees. We believe in honest pricing that reflects the true value of our work.',
-    benefits: ['Detailed project estimates', 'Flexible payment terms', 'No surprise invoices'],
   },
   {
     icon: HeadphonesIcon,
