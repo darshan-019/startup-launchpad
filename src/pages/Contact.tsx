@@ -5,7 +5,7 @@ import {
   Mail, 
   Phone, 
   MessageCircle, 
-  Clock, 
+   
   Send, 
   Linkedin, 
   Twitter, 
@@ -62,11 +62,6 @@ const contactCards = [
   },
 ];
 
-const officeHours = [
-  { day: 'Monday - Friday', hours: '9:00 AM - 6:00 PM EST' },
-  { day: 'Saturday', hours: '10:00 AM - 2:00 PM EST' },
-  { day: 'Sunday', hours: 'Closed' },
-];
 
 const socialLinks = [
   { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
@@ -224,28 +219,6 @@ const Contact = () => {
                 ))}
               </div>
 
-              {/* Office Hours */}
-              <div className="p-6 bg-card border border-border rounded-xl">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                    <Clock className="w-5 h-5 text-primary" />
-                  </div>
-                  <h3 className="font-semibold">Office Hours</h3>
-                </div>
-                <div className="space-y-2">
-                  {officeHours.map((item) => (
-                    <div key={item.day} className="flex justify-between text-sm">
-                      <span className="text-muted-foreground">{item.day}</span>
-                      <span className={cn(
-                        "font-medium",
-                        item.hours === 'Closed' ? 'text-destructive' : 'text-foreground'
-                      )}>
-                        {item.hours}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
 
               {/* Social Links */}
               <div>
