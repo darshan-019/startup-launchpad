@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import {
   Award,
   MessageCircle,
-  Zap,
-  HeartHandshake,
+  Layers,
+  Headphones,
   Search,
   Palette,
   Code2,
@@ -72,26 +72,30 @@ const features = [
     icon: Award,
     title: 'Quality-First Approach',
     description: 'Clean, maintainable code following industry best practices',
+    link: null,
   },
   {
     icon: MessageCircle,
     title: 'Clear Communication',
     description: 'Regular updates, transparent process, direct access to developers',
+    link: '/contact',
   },
   {
-    icon: Zap,
+    icon: Layers,
     title: 'Modern Tech Stack',
     description: 'React, Next.js, TypeScript, and cutting-edge tools',
+    link: null,
   },
   {
-    icon: HeartHandshake,
+    icon: Headphones,
     title: 'Ongoing Support',
     description: 'Post-launch support, maintenance, and continuous improvement',
+    link: null,
   },
 ];
 
 const stats = [
-  { value: 5, suffix: '+', label: 'Years Experience' },
+  { value: 2, suffix: '+', label: 'Years Experience' },
   { value: 48, suffix: 'hr', label: 'Average Response' },
   { value: 100, suffix: '%', label: 'Completion Rate' },
 ];
@@ -181,22 +185,38 @@ export function WhyChooseUsSection() {
 
           {/* Right Column - Feature Grid */}
           <div className="grid sm:grid-cols-2 gap-6">
-            {features.map((feature, index) => (
-              <div
-                key={feature.title}
-                className={`reveal-on-scroll stagger-${index + 1} group p-6 rounded-xl bg-card/50 backdrop-blur-sm hover:bg-card transition-all duration-300`}
-              >
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-gradient-primary group-hover:text-primary-foreground transition-all duration-300">
-                  <feature.icon className="w-6 h-6 text-primary group-hover:text-primary-foreground transition-colors" />
+            {features.map((feature, index) => {
+              const CardContent = (
+                <>
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-gradient-primary group-hover:text-primary-foreground transition-all duration-300">
+                    <feature.icon className="w-6 h-6 text-primary group-hover:text-primary-foreground transition-colors" />
+                  </div>
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">
+                    {feature.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {feature.description}
+                  </p>
+                </>
+              );
+
+              return feature.link ? (
+                <Link
+                  key={feature.title}
+                  to={feature.link}
+                  className={`reveal-on-scroll stagger-${index + 1} group p-6 rounded-xl bg-card/50 backdrop-blur-sm hover:bg-card transition-all duration-300 block`}
+                >
+                  {CardContent}
+                </Link>
+              ) : (
+                <div
+                  key={feature.title}
+                  className={`reveal-on-scroll stagger-${index + 1} group p-6 rounded-xl bg-card/50 backdrop-blur-sm hover:bg-card transition-all duration-300`}
+                >
+                  {CardContent}
                 </div>
-                <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">
-                  {feature.title}
-                </h3>
-                <p className="text-sm text-muted-foreground">
-                  {feature.description}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </Container>
