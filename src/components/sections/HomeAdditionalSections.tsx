@@ -96,7 +96,6 @@ const features = [
 
 const stats = [
   { value: 2, suffix: '+', label: 'Years Experience' },
-  { value: 48, suffix: 'hr', label: 'Average Response' },
   { value: 100, suffix: '%', label: 'Completion Rate' },
 ];
 
