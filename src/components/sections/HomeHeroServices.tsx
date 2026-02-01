@@ -94,10 +94,10 @@ export function HeroSection() {
               <br className="hidden sm:block" />
               <Typewriter
                 phrases={[
-                  'Scale Startups',
-                  'Automate Businesses',
-                  'Delight Users',
-                  'Outperform Competitors',
+                  'Solve Real Problems',
+                  'Convert Visitors Into Customers',
+                  'Scale With Your Business',
+                  'Deliver Measurable Results',
                 ]}
                 typingSpeed={70}
                 deletingSpeed={40}
