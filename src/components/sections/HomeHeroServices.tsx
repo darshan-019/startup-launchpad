@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle, Globe, Code2, Palette, Zap } from 'lucide-reac
 import { Container } from '@/components/ui/container';
 import { CustomButton } from '@/components/ui/custom-button';
 import { useScrollReveal } from '@/hooks/use-scroll-reveal';
+import { Typewriter } from '@/components/ui/typewriter';
 
 const trustBadges = [
   { text: '10+ Projects Delivered', icon: CheckCircle },
@@ -90,6 +91,20 @@ export function HeroSection() {
               style={{ animationDelay: '100ms' }}
             >
               We Build Digital Products That{' '}
+              <br className="hidden sm:block" />
+              <Typewriter
+                phrases={[
+                  'Scale Startups',
+                  'Automate Businesses',
+                  'Delight Users',
+                  'Outperform Competitors',
+                ]}
+                typingSpeed={70}
+                deletingSpeed={40}
+                pauseBeforeDelete={2000}
+                pauseBeforeType={400}
+              />
+              <br />
               <span className="text-gradient">Drive Growth</span>
             </h1>
 
