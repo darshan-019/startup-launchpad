@@ -1,15 +1,10 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle, Globe, Code2, Palette, Zap } from 'lucide-react';
+import { ArrowRight, Globe, Code2, Palette, Zap } from 'lucide-react';
 import { Container } from '@/components/ui/container';
 import { CustomButton } from '@/components/ui/custom-button';
 import { useScrollReveal } from '@/hooks/use-scroll-reveal';
 import { Typewriter } from '@/components/ui/typewriter';
 
-const trustBadges = [
-  { text: '10+ Projects Delivered', icon: CheckCircle },
-  { text: '100% Client Satisfaction', icon: CheckCircle },
-  { text: '< 2 Week Turnaround', icon: CheckCircle },
-];
 
 const services = [
   {
@@ -133,18 +128,6 @@ export function HeroSection() {
               </a>
             </div>
 
-            {/* Trust Badges */}
-            <div 
-              className="flex flex-wrap items-center justify-center lg:justify-start gap-6 animate-fade-in-up"
-              style={{ animationDelay: '400ms' }}
-            >
-              {trustBadges.map((badge) => (
-                <div key={badge.text} className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <badge.icon className="w-4 h-4 text-accent" />
-                  <span>{badge.text}</span>
-                </div>
-              ))}
-            </div>
           </div>
 
           {/* Visual Element - Right Side */}
