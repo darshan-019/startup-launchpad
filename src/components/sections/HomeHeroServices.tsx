@@ -100,7 +100,6 @@ export function HeroSection() {
                 pauseBeforeType={400}
               />
               <br />
-              <span className="text-gradient">Drive Growth</span>
             </h1>
 
             {/* Subheadline */}

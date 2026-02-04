@@ -97,6 +97,7 @@ const features = [
 const stats = [
   { value: 2, suffix: '+', label: 'Years Experience' },
   { value: 100, suffix: '%', label: 'Completion Rate' },
+  { value: 10, suffix: '+', label: 'Projects Completed' },  
 ];
 
 const processSteps = [
@@ -203,14 +204,15 @@ export function WhyChooseUsSection() {
                 <Link
                   key={feature.title}
                   to={feature.link}
-                  className={`reveal-on-scroll stagger-${index + 1} group p-6 rounded-xl bg-card/50 backdrop-blur-sm hover:bg-card transition-all duration-300 block`}
+                  className={`reveal-on-scroll stagger-${index + 1} group p-6 rounded-xl bg-card/50 backdrop-blur-sm border-2 border-border hover:bg-card hover:-translate-y-2 hover:shadow-xl hover:border-primary/40 transition-all duration-300 cursor-pointer`}
                 >
                   {CardContent}
                 </Link>
               ) : (
                 <div
                   key={feature.title}
-                  className={`reveal-on-scroll stagger-${index + 1} group p-6 rounded-xl bg-card/50 backdrop-blur-sm hover:bg-card transition-all duration-300`}
+                  className={`reveal-on-scroll stagger-${index + 1} group p-6 rounded-xl bg-card/50 backdrop-blur-sm border-2 border-border hover:bg-card hover:-translate-y-2 hover:shadow-xl hover:border-primary/40 transition-all duration-300 cursor-pointer`}
+
                 >
                   {CardContent}
                 </div>

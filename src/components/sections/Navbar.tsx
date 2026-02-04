@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 
 const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'Services', href: '/#services' },
+  { label: 'Services', href: '/services' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ];
@@ -31,16 +31,6 @@ export function Navbar() {
     setIsOpen(false);
   }, [location]);
 
-  const handleNavClick = (href: string) => {
-    if (href.includes('#')) {
-      const sectionId = href.split('#')[1];
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-    setIsOpen(false);
-  };
 
   return (
     <header
@@ -70,7 +60,7 @@ export function Navbar() {
               <Link
                 key={link.label}
                 to={link.href}
-                onClick={() => handleNavClick(link.href)}
+                onClick={() => setIsOpen(false)}
                 className={cn(
                   'text-sm font-medium transition-colors hover:text-primary',
                   location.pathname === link.href
@@ -118,7 +108,7 @@ export function Navbar() {
               <Link
                 key={link.label}
                 to={link.href}
-                onClick={() => handleNavClick(link.href)}
+                onClick={() => setIsOpen(false)}
                 className={cn(
                   'block text-base font-medium transition-colors hover:text-primary',
                   location.pathname === link.href
