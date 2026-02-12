@@ -10,7 +10,7 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Apply from "./pages/Apply";
 import NotFound from "./pages/NotFound";
-import Services from "./pages/services";
+import Services from "./pages/Services";
 
 
 const queryClient = new QueryClient();

@@ -296,7 +296,7 @@ export function OurProcessSection() {
                 </div>
 
                 {/* Card */}
-                <div className="text-center p-6 rounded-xl bg-card border border-border hover:border-primary/50 hover:shadow-medium transition-all duration-300">
+                <div className="text-center p-6 rounded-xl bg-card border border-border hover:border-primary/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
                   <h3 className="font-semibold text-lg mb-3">{step.title}</h3>
                   <p className="text-sm text-muted-foreground mb-4">{step.description}</p>
                   <span className="inline-flex items-center px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-medium">

@@ -16,7 +16,6 @@ const Index = () => {
       />
       <HeroSection />
       <ServicesSection />
-      <WhyChooseUsSection />
       <OurProcessSection />
       <FinalCTASection />
     </Layout>
